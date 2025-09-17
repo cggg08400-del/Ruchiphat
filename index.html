@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>พอร์ตโฟลิโอ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* --- Reset --- */
+    * { margin:0; padding:0; box-sizing: border-box; }
+
+    /* --- Body / Background --- */
+    body {
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        line-height: 1.6;
+        color: #eee;
+        background: linear-gradient(180deg, #0d0d1a 0%, #1a1a33 50%, #2e2e55 100%);
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    /* --- Navbar --- */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(20,20,20,0.9);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+    nav .logo { font-size: 1.5rem; color: #00ff9d; text-transform: uppercase; letter-spacing: 2px; }
+    nav ul { list-style: none; display: flex; }
+    nav ul li { margin-left: 20px; }
+    nav ul li a { color: #eee; text-decoration: none; font-size: 1rem; transition: color 0.3s; }
+    nav ul li a:hover { color: #00ff9d; }
+
+    /* --- Hero section --- */
+    .hero {
+      height: 100vh;
+      background: url('https://cdn.pixabay.com/photo/2022/07/12/10/08/background-7316981_1280.jpg') center/cover no-repeat;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: rgba(0,0,0,0.6);
+    }
+    .hero h1 { font-size: 3rem; z-index:1; color: #00ff9d; text-shadow: 2px 2px 10px rgba(0,255,157,0.7); }
+    .typing { border-right: 2px solid #00ff9d; white-space: nowrap; overflow: hidden; display: inline-block; animation: blink 0.8s infinite; }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    /* --- Sections --- */
+    section { padding: 100px 30px; min-height: 100vh; }
+    h2 { font-size: 2rem; margin-bottom: 20px; color: #00ff9d; }
+
+    /* --- About --- */
+    .about-container { text-align: center; max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+    .profile-pic { width: 400px; height: 400px; border-radius: 50%; object-fit: cover; border: 5px solid #00ff9d; box-shadow: 0 0 20px rgba(0, 255, 157, 0.6); display: block; margin: 0 auto; }
+    #about h2 { margin-bottom: 40px; color: #00ff9d; font-size: 2.5rem; text-align: center; }
+    #about h3 { margin-top: 30px; font-size: 2rem; color: #eee; }
+    #about p { margin-top: 20px; font-size: 1.2rem; color: #ddd; line-height: 1.5; }
+
+    /* --- Skills --- */
+    #skills { max-width: 800px; margin: auto; }
+    #skills h2 { text-align: center; margin-bottom: 20px; color: #00ff9d; }
+    .skill { margin-bottom: 20px; }
+    .skill span { display: block; margin-bottom: 8px; font-weight: bold; }
+    .skill-bar { background: #222; border-radius: 20px; overflow: hidden; }
+    .skill-level { height: 12px; background: linear-gradient(90deg, #00c6ff, #0072ff); border-radius: 20px; transition: width 1s ease-in-out; }
+
+    /* --- News / Education --- */
+    #news { padding: 80px 40px; background: #302f2f; font-family: 'Segoe UI', sans-serif; }
+    .news-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+    .news-header h2 { font-size: 2.5rem; font-weight: bold; color: #00ff9d; }
+    .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 30px; }
+    .news-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: transform 0.3s; }
+    .news-card:hover { transform: translateY(-5px); }
+    .news-card img { width: 100%; display: block; }
+    .news-content { padding: 20px; }
+    .news-content h3 { font-size: 1.1rem; margin-bottom: 10px; color: #222; }
+    .news-content .date { font-size: 0.9rem; color: #666; }
+
+    /* --- Projects --- */
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 30px; }
+    .project-card { background: #222; padding: 40px; border-radius: 12px; text-align: center; color: #fff; transition: transform 0.3s, box-shadow 0.3s, border 0.3s; border: 2px solid transparent; cursor: pointer; }
+    .project-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 10px 30px rgba(0,255,157,0.5); border-color: #00ff9d; }
+
+    /* --- Fade in effect --- */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* --- Modal --- */
+    .modal { display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; }
+    .modal-content { background: #222; padding: 40px; border-radius: 12px; text-align: center; max-width: 500px; width: 90%; color: #fff; border: 2px solid #00ff9d; box-shadow: 0 0 30px #00ff9d88; }
+    .close-btn { margin-top: 20px; padding: 10px 20px; background: #00ff9d; color: #111; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .close-btn:hover { background: #00cc77; }
+
+    /* --- Footer --- */
+    footer { background: #000; color: #777; text-align: center; padding: 40px 20px; }
+
+    /* --- Snow --- */
+    .snowflake {
+        position: fixed;
+        top: -10px;
+        color: #fff;
+        font-size: 10px;
+        user-select: none;
+        z-index: 9999;
+        pointer-events: none;
+        animation-name: fall;
+        animation-timing-function: linear;
+    }
+    @keyframes fall {
+        0% { transform: translateY(-10px) translateX(0); opacity: 1; }
+        100% { transform: translateY(100vh) translateX(100px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- แถบนำทาง -->
+  <nav>
+    <div class="logo">Portfolio ของผมเพียงหนึ่งเดียว</div>
+    <ul>
+      <li><a href="#about">เกี่ยวกับฉัน🙈</a></li>
+      <li><a href="#skills">ทักษะ🦍</a></li>
+      <li><a href="#contact">ติดต่อ🦧</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero section -->
+  <section class="hero" id="home">
+    <h1><span class="typing" id="typing"></span></h1>
+  </section>
+
+  <!-- เกี่ยวกับ -->
+  <section id="about" class="fade-in">
+    <h2>เกี่ยวกับฉัน</h2>
+    <div class="about-container">
+      <img src="โปรไฟล.jpg" alt="Profile Picture / รูปโปรไฟล์" class="profile-pic">
+      <h3> นายรุจิภาส พรมสวัดิ์</h3>
+      <p> สวัสดีครับโผมมม! ติม นายติม พรมสวัสดิ์ เกิด 3/3/2007 ... ชอบปั่นจักรยาน🏎️ fixed gear เพราะแม่งไม่มีเบรก🦽 </p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="fade-in">
+    <h2>My Skills</h2>
+    <div class="skill"><span>HTML</span><div class="skill-bar"><div class="skill-level" style="width: 90%;"></div></div></div>
+    <div class="skill"><span>CSS</span><div class="skill-bar"><div class="skill-level" style="width: 75%;"></div></div></div>
+    <div class="skill"><span>JavaScript</span><div class="skill-bar"><div class="skill-level" style="width: 60%;"></div></div></div>
+    <div class="skill"><span>Graphic</span><div class="skill-bar"><div class="skill-level" style="width: 90%;"></div></div></div>
+  </section>
+
+  <!-- News -->
+  <section id="news">
+    <div class="news-header">
+      <h2>ประวัติการศึกษา</h2>
+    </div>
+    <div class="news-grid">
+      <div class="news-card">
+        <img src="https://scontent.fbkk24-1.fna.fbcdn.net/v/t39.30808-6/301906515_543590254231482_1386092090106912217_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeEuTaEd_v8CT_mcTaj6SbfYfEFCwMK6mPV8QULAwrqY9XnyRccYoZlwRyvN0AqeQpMC0YT21wh5oAaMozPSLnEx&_nc_ohc=sfzL3oi4rYwQ7kNvwFP7cep&_nc_oc=AdmJpOq6vHFnDDmzKIds4XjaYndODGHCPxRcFXG_Y5vsZ5cwVzPiFfmO3fDl3pHyOqlpMfWUuuPswVulMrckL6ls&_nc_zt=23&_nc_ht=scontent.fbkk24-1.fna&_nc_gid=fYua5c8rdegKKxvKEskWuA&oh=00_AfZnK7hmEqM9Rr7o9fDFjdu6oqBYSN9Ma4tnvpwgoAYL9A&oe=68D08709" alt="News 1">
+        <div class="news-content">
+          <h3>โรงเรียนเทศบาล 2 ระบบสาธิตเทศบาลเมืองลพบุรี</h3>
+          <p class="date">ปีที่จบการศึกษา2561</p>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://scontent.fbkk24-1.fna.fbcdn.net/v/t39.30808-6/330046316_741114587652588_7224168664388914052_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeEYHTZ6CYIFxa8c0wemL6mF96Q-hw5qZoz3pD6HDmpmjKPLZuk3GpWRvxjXF7Wj98cDKUXdgYV-3QlsXXFsINnW&_nc_ohc=nkb1F_N5stoQ7kNvwGVQLnu&_nc_oc=AdliC6wANGV982tqKAPVtRMhoDn15moFFgIOK7aRDWVy5_LnVOt6XCZD7BWZWpq6nPd_THD2SYiwekU-XSzULQdC&_nc_zt=23&_nc_ht=scontent.fbkk24-1.fna&_nc_gid=UgQ9CFyq4xtJAxVghmXCXg&oh=00_AfZwxg8U5gIes6AuvJeN7EljY60KfkJf_MC2EpDNfmCn0Q&oe=68D09FA6" alt="News 2">
+        <div class="news-content">
+          <h3>โรงเรียนเทศบาล 4 ระบบสาธิตเทศบาลเมืองลพบุรี</h3>
+          <p class="date">ปีที่จบการศึกษา2564</p>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://www.lbtech.ac.th/assets/img/logo.png" alt="News 3">
+        <div class="news-content">
+          <h3>วิทยาลัยเทคนิคลพบุรี</h3>
+          <p class="date">ปีที่จบการศึกษา2567</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+</section id="contact" class="fade-in">
+  <h2>ติดต่อ</h2>
+  <p>Email: cggg08400@gmail.com </p>
+  <p>โทร: 064-069-2170</p>
+  <p>
+    <a href="https://www.facebook.com/uo.if.9?locale=th_TH" target="_blank" class="fb-link">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" class="fb-icon">
+      Facebook ของฉัน
+    </a>
+  </p>
+</section>
+
+<style>
+  #contact {
+    background: #e0f7ff;
+    border: 2px solid #00aaff;        /* สี่เหลี่ยมมุมฉาก */
+    padding: 15px px;         /* ลดความสูงด้านบน-ล่าง */
+    max-width: 500px;
+    margin: 40px auto;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+  #contact h2 {
+    font-size: 3rem;
+    color: #0077cc;
+    margin-bottom: 20px;
+  }
+
+  #contact p {
+    font-size: 1.5rem;
+    color: #005f99;
+    margin: 10px 0;
+  }
+
+  .fb-link {
+    color: #1877f2;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* ช่องว่างระหว่างไอคอนกับข้อความ */
+    transition: color 0.3s;
+  }
+
+  .fb-link:hover {
+    color: #0f5bb5;
+  }
+
+  .fb-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .fade-in {
+    opacity: 0;
+    animation: fadeIn 1.5s forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+</style>
+
+
+  <!-- Footer -->
+  <footer> @ นายติม พรมสวัสดิ์. </footer>
+
+  <!-- Modal -->
+  <div class="modal" id="projectModal">
+    <div class="modal-content">
+      <h2 id="modalTitle"></h2>
+      <p>นี่คือรายละเอียดของโปรเจกต์ (เพิ่มเองได้ตามใจ)</p>
+      <button class="close-btn" id="closeModal">ปิด</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // --- Typing Effect ---
+    const text = "สวัสดี ฉันชื่อ นายรุจิภาส พรมสวัสดิ์ 🥶";
+    let index = 0;
+    function type() {
+        if (index < text.length) {
+            document.getElementById("typing").textContent += text.charAt(index);
+            index++;
+            setTimeout(type, 120);
+        }
+    }
+    type();
+
+    // --- Fade in effect ---
+    const faders = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2 });
+    faders.forEach(fader => observer.observe(fader));
+
+    // --- Modal ---
+    const modal = document.getElementById("projectModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const closeModal = document.getElementById("closeModal");
+    document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const projectName = card.getAttribute('data-project');
+            modalTitle.textContent = projectName;
+            modal.style.display = "flex";
+        });
+    });
+    closeModal.addEventListener('click', () => { modal.style.display = "none"; });
+    window.addEventListener('click', (e) => { if (e.target == modal) modal.style.display = "none"; });
+
+    // --- Snowfall ---
+    function createSnowflake() {
+        const snowflake = document.createElement('div');
+        snowflake.classList.add('snowflake');
+        snowflake.textContent = '❄';
+        snowflake.style.left = Math.random() * window.innerWidth + 'px';
+        snowflake.style.fontSize = (10 + Math.random() * 20) + 'px';
+        snowflake.style.animationDuration = (5 + Math.random() * 10) + 's';
+        snowflake.style.opacity = Math.random();
+        document.body.appendChild(snowflake);
+        setTimeout(() => { snowflake.remove(); }, parseFloat(snowflake.style.animationDuration)*1000);
+    }
+    setInterval(createSnowflake, 200);
+  </script>
+</body>
+</html>
